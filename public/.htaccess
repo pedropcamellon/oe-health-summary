@@ -1,0 +1,4 @@
+# My Health Summary: web root.
+Require all granted
+Options -Indexes
+DirectoryIndex index.php

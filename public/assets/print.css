@@ -1,0 +1,21 @@
+/**
+ * My Health Summary: printing and "Save as PDF".
+ *
+ * @package   OpenEMR
+ * @link      https://www.open-emr.org
+ * @author    Jerry Padgett <sjpadgett@gmail.com>
+ * @copyright Copyright (c) 2026 Jerry Padgett <sjpadgett@gmail.com>
+ * @license   https://github.com/openemr/openemr/blob/master/LICENSE GNU General Public License 3
+ */
+
+@page { margin: 14mm; }
+body { background: #fff; font-size: 11pt; }
+.page { max-width: none; padding: 0; }
+.no-print, .tabs, footer form { display: none !important; }
+.print-only { display: block; }
+.card, .patient-bar { border: 1px solid #bbb; border-radius: 0; break-inside: avoid; page-break-inside: avoid; }
+.grid { display: block; }
+.print-section { margin-top: 18pt; page-break-before: always; }
+a { color: inherit; text-decoration: none; }
+.spark polyline { stroke: #000; }
+.spark circle { fill: #000; }
