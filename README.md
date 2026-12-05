@@ -225,10 +225,20 @@ A section that wasn't allowed, or that failed, says why while the rest still sho
 
 ## Test
 
+The tests run in the same PHP Docker image as the app. Export the TLS paths used by Compose
+(the files must already exist from the local TLS setup above), then run:
+
 ```bash
-php tests/unit.php
-php tests/e2e.php
+export COMPOSE_DISABLE_ENV_FILE=1
+export OE_HEALTHSUMMARY_TLS_DIR="$HOME/.local/share/oe-health-summary/tls"
+export MKCERT_CAROOT="$(mkcert -CAROOT)"
+docker compose run --rm --no-deps app php tests/unit.php
+docker compose run --rm --no-deps app php tests/e2e.php
 ```
+
+If application or Dockerfile code has changed since the image was built, rebuild it first with
+`docker compose build app`. The E2E test starts its app and mock-EHR PHP servers inside the test
+container; it needs PHP's process functions and curl, both included in the app image.
 
 `tests/e2e.php` runs the whole app against `tests/mock-ehr.php`, a stand-in for OpenEMR's SMART and
 FHIR endpoints. It covers:
